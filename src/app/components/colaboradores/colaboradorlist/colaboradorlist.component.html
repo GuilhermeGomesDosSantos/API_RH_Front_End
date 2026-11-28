@@ -6,9 +6,11 @@
                 <div class="card-body">
                     <h3>Listagem de colaboradores</h3>
                     <div class="direita">
-                <button type="button" class="btn btn-primary btn-rounded" mdbRipple routerLink="/admin/colaboradores/new">Novo</button>
-</div>
-<br>
+                        <button type="button" class="btn btn-primary btn-rounded" mdbRipple
+                            (click)="new()">Novo</button>
+                        <!-- <button type="button" class="btn btn-primary btn-rounded" mdbRipple routerLink="/admin/colaboradores/new">Novo</button> -->
+                    </div>
+                    <br>
                     <table border="1" class="table">
                         <thead>
                             <tr>
@@ -22,13 +24,14 @@
                                 <td>{{listaColaborador.id}}</td>
                                 <td>{{listaColaborador.nomeCompleto}}</td>
                                 <td class="direita">
-                                    <button type="button" class="btn btn-primary btn-rounded" mdbRipple routerLink="/admin/colaboradores/edit/{{listaColaborador.id}}">Editar</button>
+                                    <button type="button" class="btn btn-primary btn-rounded" mdbRipple (click)="edit(listaColaborador)">Editar</button>
                                 </td>
                                 <td>
-                                    <button type="button" class="btn btn-danger btn-rounded" mdbRipple (click)="deleteById(listaColaborador)">Deletar</button>
+                                    <button type="button" class="btn btn-danger btn-rounded" mdbRipple
+                                        (click)="deleteById(listaColaborador)">Deletar</button>
                                 </td>
                             </tr>
-                        }
+                            }
                         </tbody>
                     </table>
 
@@ -37,3 +40,13 @@
         </div>
     </div>
 </div>
+
+<ng-template #modalColaboradorDetalhe>
+    <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalLabel">Cadastro</h5>
+        <button type="button" class="btn-close" aria-label="Close" (click)="modalRef.close()"></button>
+    </div>
+    <div class="modal-body">
+        <app-colaboradordetails [colaborador]="colaboradorEdit" (retorno)="retornoDetalhe($event)"></app-colaboradordetails>
+    </div>
+</ng-template>

@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, EventEmitter, inject, Input, Output } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MdbFormsModule } from 'mdb-angular-ui-kit/forms';
 import { MdbRippleModule } from 'mdb-angular-ui-kit/ripple';
@@ -14,7 +14,8 @@ import Swal from 'sweetalert2';
 })
 export class ColaboradordetailsComponent {
   
-  colaborador: Colaborador = new Colaborador(0, "");
+  @Input("colaborador") colaborador: Colaborador = new Colaborador(0, "");
+  @Output("retorno") retorno = new EventEmitter<any>();
 
   router = inject(ActivatedRoute);
   router2 = inject(Router);
@@ -52,5 +53,6 @@ export class ColaboradordetailsComponent {
     // alert('Salvo com sucesso!');
     this.router2.navigate(['admin/colaboradores'], {state: {colaboradorNovo: this.colaborador}})
   }
+  this.retorno.emit(this.colaborador);
 }
 }
